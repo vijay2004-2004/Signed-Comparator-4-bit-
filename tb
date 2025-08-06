@@ -1,0 +1,15 @@
+`timescale 1ns/1ps
+module tb_signed_comparator;
+    reg signed [3:0] a, b;
+    wire gt, lt, eq;
+
+    signed_comparator uut(a, b, gt, lt, eq);
+
+    initial begin
+        $dumpfile("signed_cmp.vcd"); $dumpvars(0, tb_signed_comparator);
+        a = -2; b = 2; #10;
+        a = 3; b = -3; #10;
+        a = -4; b = -4; #10;
+        $finish;
+    end
+endmodule
